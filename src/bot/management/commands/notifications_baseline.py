@@ -68,7 +68,7 @@ def parse_handled_until(value):
     if parsed is None:
         raise CommandError(f"--handled-until is not an ISO 8601 time: {value!r}")
     if timezone.is_naive(parsed):
-        parsed = parsed.replace(tzinfo=dtime.timezone.utc)
+        parsed = parsed.replace(tzinfo=dtime.UTC)
     if parsed > timezone.now():
         raise CommandError("--handled-until is in the future: Terminus cannot have handled it yet")
     return parsed

@@ -19,7 +19,7 @@ from bot.management.commands.notifications_baseline import event_flags, launch_f
 from bot.models import LaunchNotificationRecord
 
 SECOND = dtime.timedelta(seconds=1)
-UNTIL = dtime.datetime(2026, 12, 1, 12, 0, tzinfo=dtime.timezone.utc)
+UNTIL = dtime.datetime(2026, 12, 1, 12, 0, tzinfo=dtime.UTC)
 
 WINDOWS = [
     ("wasNotifiedTwentyFourHour", dtime.timedelta(hours=24)),
