@@ -27,7 +27,8 @@ from bot.models import LaunchNotificationRecord
 PAST = dtime.timedelta(days=2)
 FUTURE = dtime.timedelta(days=7)
 
-# Flag -> how long before NET its window opens (the old loop's thresholds).
+# Flag -> how long before NET its window opens. Copied from LaunchEventTracker.check_events
+# (bot/app/notifications/launch_event_tracker.py), the source of truth; the plan freezes that code.
 LAUNCH_WINDOWS = {
     "wasNotifiedTwentyFourHour": dtime.timedelta(hours=24),
     "wasNotifiedOneHour": dtime.timedelta(hours=1),
@@ -37,8 +38,9 @@ LAUNCH_WINDOWS = {
 WEBCAST_WINDOW = dtime.timedelta(hours=1)
 EVENT_TEN_MINUTE_WINDOW = dtime.timedelta(minutes=10)
 
-IN_FLIGHT_STATUS = 6
-RESULT_STATUSES = (3, 4, 7)
+# Launch status ids as LaunchEventTracker.check_in_flight and check_success use them.
+IN_FLIGHT_STATUS = 6  # In Flight
+RESULT_STATUSES = (3, 4, 7)  # Launch Successful, Launch Failure, Launch was a Partial Failure
 
 
 def launch_flags(net, status_id, webcast_live, handled_until):
@@ -113,13 +115,16 @@ class Command(BaseCommand):
         return changed
 
     @staticmethod
-    def _update_record(row, net, wanted, now):
+    def _set_missing(obj, flags):
+        """Set every flag in ``flags`` that is still false on ``obj``; return True when one changed."""
+        missing = [flag for flag in flags if not getattr(obj, flag)]
+        for flag in missing:
+            setattr(obj, flag, True)
+        return bool(missing)
+
+    def _update_record(self, row, net, wanted, now):
         """Apply the wanted flags and the NET seed to a row; return True when it changed."""
-        changed = row.pk is None
-        for flag in wanted:
-            if not getattr(row, flag):
-                setattr(row, flag, True)
-                changed = True
+        changed = self._set_missing(row, wanted) or row.pk is None
         if row.last_net_stamp != net:
             row.last_net_stamp = net
             row.last_net_stamp_timestamp = now
@@ -131,11 +136,7 @@ class Command(BaseCommand):
     def _baseline_events(self, lower, upper, handled_until):
         changed = 0
         for event in Events.objects.filter(date__gte=lower, date__lte=upper):
-            update = [f for f in event_flags(event.date, event.webcast_live, handled_until) if not getattr(event, f)]
-            if not update:
-                continue
-            for flag in update:
-                setattr(event, flag, True)
-            event.save(update_fields=update)
-            changed += 1
+            if self._set_missing(event, event_flags(event.date, event.webcast_live, handled_until)):
+                event.save()
+                changed += 1
         return changed
