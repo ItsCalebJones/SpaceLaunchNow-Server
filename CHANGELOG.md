@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## v4.53.0 (2026-11-29)
+
+### Feature
+
+* feat(bot): add notifications_baseline rollback command ([`ddba1b5`](https://github.com/ItsCalebJones/SpaceLaunchNow-Server/commit/ddba1b50ebf452cbcaa5c0e60ad5a0d0ade39292))
+
+### Refactor
+
+* refactor(bot): share flag helper and name status ids in baseline command ([`b1b9962`](https://github.com/ItsCalebJones/SpaceLaunchNow-Server/commit/b1b996270517c20143d7480205e9fb8c7a86c79f))
+
+### Style
+
+* style(bot): use datetime.UTC in baseline command ([`85f687a`](https://github.com/ItsCalebJones/SpaceLaunchNow-Server/commit/85f687a22dd8cb67d10a14963e348169ff1b47c1))
+
+### Unknown
+
+* Merge pull request #359 from ItsCalebJones/task-1427-feat-notifications-baseline-rollback
+
+feat(bot): notifications_baseline rollback command ([`491536f`](https://github.com/ItsCalebJones/SpaceLaunchNow-Server/commit/491536f6efcc495a03bc51b5bfade7e9bc79e0dc))
+
 ## v4.52.0 (2026-11-23)
 
 ### Feature
