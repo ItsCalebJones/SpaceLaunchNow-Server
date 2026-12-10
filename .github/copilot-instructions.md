@@ -6,7 +6,7 @@ SpaceLaunchNow Server is a Django-based consumer application that extends the La
 
 - **LaunchLibrary-API**: Source of space launch data via shared models
 - **SpaceLaunchNow-GitOps**: Kubernetes deployment and infrastructure management
-- **External Services**: Firebase Cloud Messaging, DigitalOcean, Buffer API
+- **External Services**: Firebase Cloud Messaging, DigitalOcean
 
 ## Core Components
 
@@ -19,7 +19,7 @@ SpaceLaunchNow Server is a Django-based consumer application that extends the La
 
 ### Notification System (`src/bot/`)
 - **Firebase Integration**: Push notifications via `pyfcm` and service account credentials
-- **Social Media**: Automated posting to Instagram/Twitter via Buffer API
+- **Social Media**: None. The server does not post. Terminus (`src/sln_poster/`) and Render publish through Buffer.
 - **Event-Driven**: Triggered by launch status changes and timing updates
 - **Template Engine**: Dynamic content generation for different notification types
 
@@ -107,11 +107,6 @@ Managed in SpaceLaunchNow-GitOps repository:
 - Node pool management via API
 - Cost optimization through predictive scaling
 - Integration with KEDA for workload-based scaling
-
-### Buffer API
-- Automated social media content scheduling
-- Instagram and Twitter post management
-- Launch announcement automation
 
 ## Important Files
 - `src/manage.py` - Django management with custom commands
